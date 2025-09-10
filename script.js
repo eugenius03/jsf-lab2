@@ -5,9 +5,9 @@ const classNames = {
   TODO_DELETE: 'todo-delete',
 }
 
-const list = document.getElementById('todo-list')
-const itemCountSpan = document.getElementById('item-count')
-const uncheckedCountSpan = document.getElementById('unchecked-count')
+const $list = $('#todo-list')
+const $itemCountSpan = $('#item-count')
+const $uncheckedCountSpan = $('#unchecked-count')
 
 let totalCount = 0
 let uncheckedCount = 0
@@ -16,41 +16,38 @@ function newTodo() {
   const todoText = prompt('Enter a new TODO:')
   if (!todoText) return
 
-  const li = document.createElement('li')
-  li.className = classNames.TODO_ITEM
+  const $li = $('li').addClass(classNames.TODO_ITEM)
 
-  const checkbox = document.createElement('input')
-  checkbox.type = 'checkbox'
-  checkbox.className = classNames.TODO_CHECKBOX
-  checkbox.addEventListener('change', () => {
-    if (checkbox.checked) {
-      uncheckedCount--
-    } else {
-      uncheckedCount++
-    }
-    updateCounts()
-  })
+  const $checkbox = $('<input>')
+    .attr('type', 'checkbox')
+    .addClass(classNames.TODO_CHECKBOX)
+    .on('change', function () {
+      if ($(this).is(':checked')) {
+        uncheckedCount--
+      } else {
+        uncheckedCount++
+      }
+      updateCounts()
+    })
 
-  const span = document.createElement('span')
-  span.className = classNames.TODO_TEXT
-  span.innerText = todoText
+  const $span = $('<span>')
+    .addClass(classNames.TODO_TEXT)
+    .text(todoText)
 
-  const deleteBtn = document.createElement('button')
-  deleteBtn.className = classNames.TODO_DELETE
-  deleteBtn.innerText = 'Delete'
-  deleteBtn.addEventListener('click', () => {
-    list.removeChild(li)
-    totalCount--
-    if (!checkbox.checked) {
-      uncheckedCount--
-    }
-    updateCounts()
-  })
+  const $deleteBtn = $('<button>')
+    .addClass(classNames.TODO_DELETE)
+    .text('Delete')
+    .on('click', function () {
+      $li.remove()
+      totalCount--
+      if (!$checkbox.is(':checked')) {
+        uncheckedCount--
+      }
+      updateCounts()
+    })
 
-  li.appendChild(checkbox)
-  li.appendChild(span)
-  li.appendChild(deleteBtn)
-  list.appendChild(li)
+  $li.append($checkbox, $span, $deleteBtn)
+  $list.append($li)
 
   totalCount++
   uncheckedCount++
@@ -58,6 +55,6 @@ function newTodo() {
 }
 
 function updateCounts() {
-  itemCountSpan.innerText = totalCount
-  uncheckedCountSpan.innerText = uncheckedCount
+  $itemCountSpan.text(totalCount)
+  $uncheckedCountSpan.text(uncheckedCount)
 }
